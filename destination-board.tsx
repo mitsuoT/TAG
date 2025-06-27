@@ -1,8 +1,7 @@
 "use client"
 
-import type React from "react"
+import React, { useState, useRef, useCallback } from "react"
 
-import { useState, useRef, useCallback } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -132,7 +131,7 @@ export default function DestinationBoard() {
   }, [])
 
   // マウスイベントリスナーの設定
-  useState(() => {
+  React.useEffect(() => {
     if (draggedTag) {
       document.addEventListener("mousemove", handleMouseMove)
       document.addEventListener("mouseup", handleMouseUp)
@@ -141,7 +140,7 @@ export default function DestinationBoard() {
         document.removeEventListener("mouseup", handleMouseUp)
       }
     }
-  })
+  }, [draggedTag, handleMouseMove, handleMouseUp])
 
   return (
     <div className="min-h-screen bg-gray-50 p-4">
